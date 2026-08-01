@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Horse {
+  id                 String   @id @default(cuid())
+  name               String
+  isFeaturedStud     Boolean  @default(false)
+  sex                String?
+  color              String?
+  foalDate           String?
+  sire               String?
+  dam                String?
+  registrationNumber String?
+  description        String?
+  status             String   @default("Available")
+  sortOrder          Int      @default(0)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  photos    Photo[]
+  documents Document[]
+}
+
+model Photo {
+  id        String   @id @default(cuid())
+  horseId   String
+  horse     Horse    @relation(fields: [horseId], references: [id], onDelete: Cascade)
+  url       String
+  altText   String?
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model Document {
+  id        String   @id @default(cuid())
+  horseId   String
+  horse     Horse    @relation(fields: [horseId], references: [id], onDelete: Cascade)
+  url       String
+  label     String
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+}
